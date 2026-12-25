@@ -1,0 +1,882 @@
+/* The design system comes first, so that everything here can build on it. */
+@import "@wowen/design-system/styles.css" layer(wowen);
+
+/* Black with the WOWEN grain on top is, on average, WOWEN Black. */
+:root {
+  --page-gutter: clamp(1.25rem, 4vw, 4.5rem);
+  --column-gap: clamp(3rem, 8vw, 9rem);
+  --footer-extra: 2.5rem;
+  --motion: cubic-bezier(0.22, 1, 0.36, 1);
+}
+html {
+  background: #000;
+}
+body {
+  min-width: 320px;
+  min-height: 100dvh;
+  background: none;
+  font-family: var(--wowen-font-sans);
+  color: var(--wowen-neutral-100);
+}
+/* The grain is the ground itself, at the very back. Nothing else has grain. */
+.ground,
+.veil {
+  position: fixed;
+  inset: 0;
+  background: url("./grain.png") 0 0 / 300px;
+  pointer-events: none;
+}
+.ground {
+  z-index: -1;
+}
+/* The same ground in front of the page, at the top: text and pictures sink into it before they reach the logotype. */
+.veil {
+  z-index: 2;
+  bottom: auto;
+  height: 8rem;
+  mask-image: linear-gradient(#000 62%, transparent);
+}
+a:focus-visible {
+  border-radius: 0.2rem;
+}
+.skip-link {
+  position: fixed;
+  z-index: 4;
+  top: 1rem;
+  left: var(--page-gutter);
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--wowen-radius-small);
+  background: var(--wowen-surface-primary);
+  translate: 0 -200%;
+}
+.skip-link:focus {
+  translate: 0;
+}
+.leave-preview {
+  position: fixed;
+  z-index: 4;
+  right: 1rem;
+  bottom: 1rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--wowen-radius-small);
+  background: var(--wowen-text-primary);
+  color: var(--wowen-surface-primary);
+  text-decoration: none;
+}
+
+.page-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  padding: max(1.5rem, env(safe-area-inset-top)) var(--page-gutter) max(1.5rem, env(safe-area-inset-bottom));
+}
+.site-header {
+  --logo-width: clamp(8rem, 9.5vw, 9.5rem);
+  flex: none;
+  height: max(44px, calc(var(--logo-width) * 960 / 3133));
+}
+.wordmark {
+  position: fixed;
+  z-index: 3;
+  display: inline-flex;
+  opacity: 0;
+  animation: enter 700ms var(--motion) 80ms forwards;
+  min-height: 44px;
+  align-items: center;
+  text-decoration: none;
+}
+.wordmark img {
+  width: var(--logo-width);
+  height: auto;
+}
+
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(16rem, 0.6fr);
+  align-items: end;
+  gap: var(--column-gap);
+}
+.home {
+  margin: auto 0;
+  padding: clamp(7rem, 15vh, 11rem) 0 calc(clamp(7rem, 15vh, 11rem) - var(--footer-extra));
+}
+.display {
+  max-width: 20ch;
+  margin: 0;
+  color: var(--wowen-neutral-100);
+  font-size: clamp(2.75rem, 5.65vw, 7.25rem);
+  font-weight: 500;
+  line-height: 0.96;
+  text-wrap: balance;
+  opacity: 0;
+  transform: translateY(1.25rem);
+  animation: enter 900ms var(--motion) 140ms forwards;
+}
+.details {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 28rem;
+  padding-bottom: 0.35rem;
+  color: var(--wowen-neutral-400);
+  font-size: clamp(0.95rem, 1.15vw, 1.075rem);
+  line-height: 1.55;
+  opacity: 0;
+  transform: translateY(1.25rem);
+  animation: enter 900ms var(--motion) 220ms forwards;
+}
+.details p {
+  margin: 0;
+}
+
+footer {
+  display: grid;
+  gap: 1rem;
+  opacity: 0;
+  animation: enter 800ms var(--motion) 300ms forwards;
+}
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem clamp(1.25rem, 2.4vw, 2.5rem);
+}
+.contact-links a {
+  display: inline-grid;
+  min-height: 44px;
+  align-content: center;
+  gap: 0.12rem;
+  color: var(--wowen-neutral-500);
+  font-size: 0.675rem;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  transition: color 240ms var(--motion);
+}
+.link-value {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--wowen-neutral-300);
+  font-size: 0.8rem;
+  letter-spacing: 0;
+}
+.contact-links svg {
+  width: 0.7rem;
+  height: 0.7rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1;
+  transition: transform 240ms var(--motion);
+}
+.contact-links a:is(:hover, :focus-visible),
+.contact-links a:is(:hover, :focus-visible) .link-value {
+  color: #fff;
+}
+.contact-links a:is(:hover, :focus-visible) svg {
+  transform: translate(0.125rem, -0.125rem);
+}
+.footer-small {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  color: var(--wowen-neutral-400);
+  font-size: 0.675rem;
+  letter-spacing: 0.03em;
+}
+.site-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(1rem, 1.6vw, 1.5rem);
+}
+.site-links a {
+  display: inline-flex;
+  min-height: 1.5rem;
+  align-items: center;
+  text-decoration: none;
+  transition: color 240ms var(--motion);
+}
+.site-links a:is(:hover, :focus-visible, [aria-current]) {
+  color: #fff;
+}
+.copyright {
+  margin: 0;
+  color: var(--wowen-neutral-500);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+/* Deep Scrolling: a list of posts to sink into. The post in the middle of the screen is lit. */
+.blog {
+  flex: 1;
+  padding-bottom: clamp(8rem, 24vh, 16rem);
+}
+.blog > section {
+  padding-top: clamp(7rem, 24vh, 15rem);
+}
+/* The title is warped on the way down. While it moves, a canvas draws it in place of the text. */
+.warped {
+  position: relative;
+  white-space: nowrap;
+  animation: none;
+  opacity: 1;
+  transform: none;
+}
+.warped canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+.warped.is-moving {
+  color: transparent;
+}
+.warped.is-moving canvas {
+  visibility: visible;
+}
+.dive {
+  display: grid;
+  position: relative;
+  grid-template-columns: minmax(0, 1.75fr) minmax(16rem, 0.6fr);
+  gap: var(--column-gap);
+  margin-top: clamp(7rem, 26vh, 16rem);
+}
+.titles {
+  display: grid;
+  gap: clamp(2rem, 3.4vw, 3.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.titles a {
+  display: block;
+  text-decoration: none;
+}
+.large {
+  margin: 0;
+  font-size: clamp(1.875rem, 3.7vw, 4.25rem);
+  font-weight: var(--wowen-font-weight-medium);
+  line-height: 1.04;
+  text-wrap: balance;
+}
+.titles .large {
+  color: var(--wowen-neutral-500);
+  transition: color 500ms var(--motion);
+}
+.titles .is-lit .large {
+  color: var(--wowen-text-primary);
+}
+.titles .meta {
+  display: none;
+}
+.meta {
+  margin: 0;
+  color: var(--wowen-text-tertiary);
+}
+.meta:not(.facts) > * + *::before {
+  content: " · ";
+}
+.only-narrow {
+  display: none;
+}
+.panel {
+  position: sticky;
+  top: clamp(8rem, 26vh, 16rem);
+  display: grid;
+  align-self: start;
+}
+.panel-item {
+  display: grid;
+  grid-area: 1 / 1;
+  align-content: start;
+  gap: var(--wowen-space-4);
+  visibility: hidden;
+  transition: visibility 0s 600ms;
+}
+.panel-item > :not(.picture) {
+  opacity: 0;
+  transition: opacity 200ms;
+}
+.panel-item p {
+  margin: 0;
+}
+.picture {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--wowen-radius-small);
+}
+.picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.panel .picture {
+  clip-path: inset(0 0 100% 0 round var(--wowen-radius-small));
+  transition: clip-path 600ms var(--motion);
+}
+.panel[data-direction="up"] .picture {
+  clip-path: inset(100% 0 0 0 round var(--wowen-radius-small));
+}
+.panel .is-lit {
+  z-index: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+.panel .is-lit .picture {
+  clip-path: inset(0 round var(--wowen-radius-small));
+}
+.panel .is-lit > :not(.picture) {
+  opacity: 1;
+  transition: opacity 400ms 200ms;
+}
+
+/* Loose Threads: my own projects. Only the title of a page is pulled apart into threads. */
+.pullable {
+  position: relative;
+}
+.pullable canvas {
+  position: absolute;
+  pointer-events: none;
+  visibility: hidden;
+}
+.pullable.is-pulled {
+  color: transparent;
+}
+.pullable.is-pulled canvas {
+  visibility: visible;
+}
+.threads .display {
+  animation: none;
+  opacity: 1;
+  transform: none;
+}
+.projects {
+  display: grid;
+  margin: clamp(7rem, 26vh, 16rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.projects a {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(16rem, 0.6fr);
+  align-items: baseline;
+  gap: var(--wowen-space-3) var(--column-gap);
+  padding-block: clamp(1rem, 1.7vw, 1.75rem);
+  text-decoration: none;
+}
+.project-name {
+  margin: 0;
+  color: var(--wowen-neutral-500);
+  font-size: clamp(1.875rem, 3.7vw, 4.25rem);
+  font-weight: var(--wowen-font-weight-medium);
+  line-height: 1.04;
+  transition: color 500ms var(--motion);
+}
+.project-text {
+  margin: 0;
+  color: var(--wowen-text-tertiary);
+  transition: color 500ms var(--motion);
+  text-wrap: pretty;
+}
+.is-lit .project-name {
+  color: var(--wowen-text-primary);
+}
+.is-lit .project-text {
+  color: var(--wowen-text-secondary);
+}
+
+/* A project. The rest of the page looks like a post. */
+.project-line {
+  max-width: 32ch;
+  margin: var(--wowen-space-6) 0 0;
+  color: var(--wowen-text-tertiary);
+  font-size: clamp(1.25rem, 1.9vw, 2rem);
+  line-height: 1.3;
+  text-wrap: balance;
+}
+.parts {
+  display: grid;
+}
+.parts > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  align-items: baseline;
+  gap: var(--wowen-space-6);
+  padding-block: var(--wowen-space-6);
+  border-top: 1px solid var(--wowen-border);
+}
+.parts dt {
+  color: var(--wowen-text-primary);
+}
+.parts dd {
+  margin: 0;
+}
+.parts dd + dd {
+  grid-column: 2;
+}
+
+/* Behind the Seams: the page is sewn together through its title, and opens on the person behind it. */
+.seam {
+  --head: calc(max(1.5rem, env(safe-area-inset-top)) + max(44px, clamp(8rem, 9.5vw, 9.5rem) * 960 / 3133));
+  margin: calc(-1 * var(--head)) calc(-1 * var(--page-gutter)) 0;
+}
+.seam::after {
+  display: block;
+  height: 110vh;
+  content: "";
+}
+.seams > .seam {
+  padding-top: 0;
+}
+/* The stage stands still while the seam opens. Then it scrolls on, with the page that was behind it. */
+.stage {
+  --line: 50%;
+  position: sticky;
+  top: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: clip;
+}
+.seam-upper,
+.seam-lower,
+.seam-thread {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 100vh;
+  height: 100svh;
+  pointer-events: none;
+}
+.seam-upper,
+.seam-lower {
+  padding: calc(var(--head) + clamp(7rem, 24vh, 15rem)) var(--page-gutter) 0;
+}
+.seam-upper {
+  clip-path: inset(0 0 calc(100% - var(--line)) 0);
+  translate: 0 var(--up, 0);
+}
+.seam-lower {
+  clip-path: inset(var(--line) 0 0 0);
+  translate: 0 var(--down, 0);
+}
+.is-open .seam-lower {
+  visibility: hidden;
+}
+.stage .display {
+  max-width: none;
+  animation: none;
+  opacity: 1;
+  transform: none;
+  white-space: nowrap;
+}
+.seam-thread {
+  width: 100%;
+  fill: none;
+  stroke: var(--wowen-signal-green);
+  stroke-linecap: round;
+  stroke-width: 2;
+}
+.behind {
+  padding: calc(var(--behind-top, 0px) + clamp(3rem, 9vh, 6rem)) var(--page-gutter) 0;
+  clip-path: inset(calc(var(--line) + var(--up, 0px)) 0 calc(100% - var(--line) - var(--down, 0px)) 0);
+}
+.behind .body {
+  margin-top: 0;
+}
+.is-open .behind {
+  clip-path: none;
+}
+.seams .next .display {
+  animation: none;
+  opacity: 1;
+  transform: none;
+}
+
+/* What a project page can hold. */
+.labelled {
+  align-content: start;
+  gap: var(--wowen-space-4);
+}
+.labelled dt {
+  color: var(--wowen-text-tertiary);
+}
+.labelled dd {
+  margin: 0;
+  color: var(--wowen-text-primary);
+}
+.out {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  color: inherit;
+  text-decoration: none;
+}
+.out svg {
+  width: 0.75em;
+  height: 0.75em;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1;
+  transition: transform 240ms var(--motion);
+}
+.out:is(:hover, :focus-visible) svg {
+  transform: translate(0.125rem, -0.125rem);
+}
+.body > .visit {
+  margin-top: clamp(3rem, 9vh, 5rem);
+}
+.body > .pictures {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: var(--wowen-space-6);
+  margin-block: clamp(3rem, 9vh, 5rem);
+}
+.body > .pictures + * {
+  margin-top: 0;
+}
+.pictures .picture:only-child {
+  aspect-ratio: auto;
+}
+.picture.is-square {
+  aspect-ratio: 1;
+}
+.picture.is-tall {
+  aspect-ratio: 4 / 5;
+}
+
+/* The thread: how deep you are. WOWEN stitches. */
+.thread {
+  position: fixed;
+  z-index: 3;
+  top: 0;
+  right: calc(var(--page-gutter) / 2);
+  display: grid;
+  justify-items: center;
+  gap: var(--wowen-space-2);
+  color: var(--wowen-signal-green);
+  pointer-events: none;
+  translate: 50% 0;
+}
+.thread-line {
+  width: 2px;
+  height: var(--thread, 0px);
+  background: repeating-linear-gradient(currentColor 0 10px, transparent 10px 17px);
+}
+.thread-depth {
+  writing-mode: vertical-rl;
+  color: inherit;
+  font-variant-numeric: tabular-nums;
+  opacity: 0;
+  transition: opacity var(--wowen-duration-overlay);
+}
+.thread.is-down .thread-depth {
+  opacity: 1;
+}
+
+/* A post */
+.back {
+  display: inline-flex;
+  min-height: 1.5rem;
+  align-items: center;
+  gap: var(--wowen-space-2);
+  margin-bottom: var(--wowen-space-6);
+  text-decoration: none;
+  transition: color 240ms var(--motion);
+}
+.back:hover {
+  color: #fff;
+}
+.back svg {
+  width: 0.75rem;
+  height: 0.75rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 240ms var(--motion);
+}
+.back:hover svg {
+  transform: translateX(-0.125rem);
+}
+.post {
+  padding-top: clamp(5rem, 14vh, 8rem);
+}
+.post > .display {
+  animation: none;
+  opacity: 1;
+  transform: none;
+}
+.post > .picture {
+  max-height: 88vh;
+  width: 100%;
+  margin-top: clamp(3rem, 9vh, 6rem);
+}
+.post > .picture img {
+  height: 116%;
+  translate: 0 var(--drift, 0%);
+}
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 42rem) minmax(0, 1fr);
+  margin-top: clamp(4rem, 12vh, 8rem);
+}
+.facts {
+  display: grid;
+  grid-row: 1;
+  gap: var(--wowen-space-1);
+  align-self: start;
+  padding: var(--wowen-space-2) 0 0;
+  list-style: none;
+}
+.body > * {
+  grid-column: 2;
+  margin: 0;
+  text-wrap: pretty;
+}
+.body > .facts {
+  grid-column: 1;
+}
+.body > * + * {
+  margin-top: 1.75rem;
+}
+.body > .facts + p {
+  margin-top: 0;
+}
+.body > .lead {
+  color: var(--wowen-text-primary);
+}
+.body > h2 {
+  margin-top: 4rem;
+  text-wrap: balance;
+}
+.body > h3 {
+  margin-top: 3rem;
+  text-wrap: balance;
+}
+.body > :is(h2, h3) + * {
+  margin-top: var(--wowen-space-4);
+}
+.body > :is(ol, ul):not(.facts) {
+  display: grid;
+  gap: var(--wowen-space-4);
+  padding-left: 1.5rem;
+}
+/* A quote takes the whole width, and is lit word by word on the way down. */
+.body > blockquote {
+  z-index: 1;
+  grid-column: 1 / -1;
+  max-width: 26ch;
+  margin-block: clamp(5rem, 16vh, 10rem);
+  color: var(--wowen-text-primary);
+  font-size: clamp(2.125rem, 5.2vw, 6.25rem);
+  font-weight: var(--wowen-font-weight-medium);
+  line-height: 1;
+  text-wrap: balance;
+}
+.body > blockquote + * {
+  margin-top: 0;
+}
+.body > blockquote em {
+  font-style: normal;
+}
+.word {
+  color: color-mix(in srgb, var(--wowen-text-primary) var(--lit, 100%), var(--wowen-neutral-600));
+}
+.next {
+  display: block;
+  margin-top: clamp(8rem, 26vh, 16rem);
+  text-decoration: none;
+}
+.next .meta {
+  margin-bottom: var(--wowen-space-4);
+}
+.next .display {
+  animation: none;
+  opacity: 1;
+  transform: none;
+}
+
+/* The title and the picture of a post move from one page to the next. The rest changes places under them. */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-group(*) {
+  animation-duration: 650ms;
+  animation-timing-function: var(--motion);
+}
+::view-transition-group(.moving-title) {
+  z-index: 1;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 350ms;
+}
+::view-transition-old(.moving-title),
+::view-transition-new(.moving-title) {
+  width: auto;
+  height: 100%;
+}
+::view-transition-old(.moving-picture),
+::view-transition-new(.moving-picture) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@keyframes enter {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (max-width: 900px) {
+  :root {
+    --footer-extra: 1.75rem;
+  }
+  .intro {
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: 3.5rem;
+  }
+  .details {
+    max-width: 34rem;
+  }
+  .blog .intro {
+    gap: 2rem;
+  }
+  .blog .details p {
+    opacity: calc(1 - var(--sunk, 0));
+  }
+  .dive {
+    grid-template-columns: 1fr;
+  }
+  .panel {
+    display: none;
+  }
+  .projects a {
+    grid-template-columns: 1fr;
+    padding-block: 1.25rem;
+  }
+  .pictures {
+    gap: var(--wowen-space-3) !important;
+  }
+  .titles {
+    gap: 3rem;
+  }
+  .titles .meta {
+    display: block;
+    margin-bottom: var(--wowen-space-3);
+  }
+  .only-wide {
+    display: none;
+  }
+  .only-narrow {
+    display: inline;
+  }
+  .body {
+    grid-template-columns: minmax(0, 42rem);
+  }
+  .body > *,
+  .body > .facts {
+    grid-column: 1;
+  }
+  .facts {
+    grid-row: auto;
+    margin-bottom: 2.5rem;
+  }
+  .footer-small {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+@media (max-width: 560px) {
+  .page-shell {
+    padding-inline: 1.25rem;
+  }
+  :root {
+    --page-gutter: 1.25rem;
+  }
+  .home {
+    padding: clamp(5rem, 13vh, 7.5rem) 0 calc(clamp(5rem, 13vh, 7.5rem) - var(--footer-extra));
+  }
+  .display {
+    font-size: clamp(2.6rem, 12vw, 4rem);
+  }
+  .contact-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    gap: 0.75rem 1rem;
+  }
+  .veil {
+    height: 6.5rem;
+  }
+  .stage .display {
+    font-size: calc((100vw - 2.5rem) / 8.4);
+  }
+  .body .text-heading-32 {
+    font-size: var(--wowen-font-size-24);
+    line-height: var(--wowen-line-height-32);
+  }
+  .body .text-copy-24 {
+    font-size: var(--wowen-font-size-20);
+    line-height: var(--wowen-line-height-28);
+  }
+  .body .text-copy-20 {
+    font-size: var(--wowen-font-size-18);
+    line-height: var(--wowen-line-height-28);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-delay: 0ms !important;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0s !important;
+  }
+}
+/* Without motion, or without scripts, the title and the page behind it stand one after the other. */
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .seam::after {
+    display: none;
+  }
+  .stage {
+    position: static;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: visible;
+  }
+  .seam-upper {
+    position: static;
+    height: auto;
+    clip-path: none;
+  }
+  .seam-lower,
+  .seam-thread {
+    display: none;
+  }
+  .behind {
+    padding-top: 6rem;
+    clip-path: none;
+  }
+}
+@media (min-width: 901px) {
+  /* The facts stand beside the first paragraphs, without pushing them apart. */
+  .threads .body > .facts,
+  .seams .body > .facts {
+    grid-row: 1 / span 3;
+  }
+}

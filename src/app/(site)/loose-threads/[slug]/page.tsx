@@ -5,14 +5,14 @@ import { BackLink } from "@/components/back-link";
 import { Content } from "@/components/content";
 import { Drifting } from "@/components/drifting";
 import { JsonLd } from "@/components/json-ld";
+import { Missing } from "@/components/missing";
 import { NextLink } from "@/components/next-link";
 import { Picture } from "@/components/picture";
 import { PulledTitle } from "@/components/pulled-title";
 import { RichText } from "@/components/rich-text";
 import { SiteLink } from "@/components/site-link";
 import { pageMetadata, shareImage } from "@/lib/metadata";
-import { handleMissing, placeholder } from "@/lib/missing";
-import { absolute } from "@/lib/site";
+import { absolute, placeholder } from "@/lib/site";
 import { breadcrumbs, person, personId } from "@/lib/structured-data";
 import { getLooseThreads, getProject, getProjects, getSettings } from "@/sanity/lib/content";
 import { getVersion, published } from "@/sanity/lib/live";
@@ -41,7 +41,7 @@ export default function ProjectPage({ params }: PageProps<"/loose-threads/[slug]
       {async (version) => {
         const { slug } = await params;
         const [project, projects, page, settings] = await Promise.all([getProject(version, slug), getProjects(version), getLooseThreads(version), getSettings(version)]);
-        if (!project) return handleMissing(version, `${list}/${slug}`);
+        if (!project) return <Missing version={version} path={`${list}/${slug}`} />;
         const name = project.name ?? "";
         const next = projects[(projects.findIndex((item) => item.slug === slug) + 1) % projects.length];
         const collection = page?.title ?? "Loose Threads";

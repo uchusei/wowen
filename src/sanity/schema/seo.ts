@@ -3,45 +3,45 @@ import { defineField, defineType } from "sanity";
 
 export const groups = [
   { name: "content", title: "Innehåll", default: true },
-  { name: "seo", title: "Sök och delning", icon: SearchIcon },
+  { name: "seo", title: "SEO", icon: SearchIcon },
 ];
 
 export const seo = defineType({
   name: "seo",
-  title: "Sök och delning",
-  description: "Allt är frivilligt. Det som lämnas tomt hämtas från sidan själv.",
+  title: "SEO",
+  description: "Så ser sidan ut i Google och när någon delar den. Du behöver inte fylla i något: tomma fält får innehåll från sidan.",
   type: "object",
   fields: [
     defineField({
       name: "title",
-      title: "Titel",
-      description: "Visas i sökresultat och i webbläsarens flik, följt av WOWEN®.",
+      title: "Titel i Google",
+      description: "Står också i webbläsarens flik. Visas exakt som du skriver den. Lämnar du fältet tomt blir det sidans titel och WOWEN®, till exempel Deep Scrolling – WOWEN®.",
       type: "string",
-      validation: (rule) => rule.max(60).warning("Över 60 tecken kortas ofta av i sökresultat"),
+      validation: (rule) => rule.max(60).warning("Google kortar ofta av titlar som är längre än 60 tecken"),
     }),
     defineField({
       name: "description",
-      title: "Beskrivning",
-      description: "En eller två meningar som visas i sökresultat och när sidan delas.",
+      title: "Beskrivning i Google",
+      description: "En eller två meningar under titeln. Syns också när sidan delas. Lämnar du fältet tomt används text från sidan.",
       type: "text",
       rows: 3,
-      validation: (rule) => rule.max(160).warning("Över 160 tecken kortas ofta av i sökresultat"),
+      validation: (rule) => rule.max(160).warning("Google kortar ofta av beskrivningar som är längre än 160 tecken"),
     }),
     defineField({
       name: "image",
-      title: "Delningsbild",
-      description: "Visas när sidan delas, i 1200 × 630.",
+      title: "Bild när sidan delas",
+      description: "Syns till exempel på LinkedIn. Beskärs till 1200 × 630. Lämnar du fältet tomt används sidans egen bild eller WOWEN-bilden.",
       type: "image",
       options: { hotspot: true },
     }),
     defineField({
       name: "isHidden",
-      title: "Dölj för sökmotorer",
-      description: "Sidan finns kvar för den som har adressen.",
+      title: "Göm sidan för Google",
+      description: "Sidan ligger kvar på wowen.se och alla kan läsa den, men den kommer inte upp när man söker.",
       type: "boolean",
       initialValue: false,
     }),
   ],
 });
 
-export const seoField = defineField({ name: "seo", title: "Sök och delning", type: "seo", group: "seo" });
+export const seoField = defineField({ name: "seo", title: "SEO", type: "seo", group: "seo" });

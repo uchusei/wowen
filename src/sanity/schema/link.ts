@@ -13,20 +13,23 @@ export const link = defineType({
   type: "object",
   icon: LinkIcon,
   validation: (rule) => rule.custom((value: Link) => Boolean(value?.internal) !== Boolean(value?.url)
-    || "Välj antingen en sida på wowen.se eller en adress"),
+    || "Fyll i ett av fälten: en sida på wowen.se eller en annan adress"),
   fields: [
     defineField({
       name: "internal",
-      title: "Sida på wowen.se",
-      description: "Länken följer med om sidan får en ny adress.",
+      title: "Till en sida på wowen.se",
+      description: "Välj sidan i listan. Ska länken gå någon annanstans? Lämna fältet tomt, eller ta bort valet, och skriv adressen i nästa fält.",
       type: "reference",
       to: linkable,
+      options: { disableNew: true },
+      hidden: ({ parent }) => Boolean(parent?.url) && !parent?.internal,
     }),
     defineField({
       name: "url",
-      title: "Adress utanför wowen.se",
-      description: "Till exempel https://example.com eller mailto:namn@example.com",
+      title: "Till en annan webbplats eller en mejladress",
+      description: "Klistra in hela adressen, till exempel https://example.com. För mejl skriver du mailto: före adressen, till exempel mailto:namn@example.com. Ska länken gå till en sida på wowen.se i stället? Töm fältet, så kommer listan med sidor fram.",
       type: "url",
+      hidden: ({ parent }) => Boolean(parent?.internal) && !parent?.url,
       validation: (rule) => rule.uri({ scheme: ["http", "https", "mailto", "tel"] }),
     }),
   ],

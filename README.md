@@ -53,6 +53,7 @@ If Sanity cannot reach the site, the content is still fetched again every hour.
 | --- | --- |
 | `npm run dev` | Starts the site and the Studio on your computer |
 | `npm run typegen` | Updates the types after a change in `src/sanity` |
+| `npm run studio:register` | Tells Sanity about a change in `src/sanity/schema`. The Studio works without it, but Sanity's dashboard reads it. Needs `npx sanity login` once |
 | `npm run check` | Runs every check, and builds the site |
 
 ---

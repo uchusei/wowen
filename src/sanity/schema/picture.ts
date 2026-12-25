@@ -12,11 +12,11 @@ export const picture = defineType({
   fields: [
     defineField({
       name: "alt",
-      title: "Vad bilden föreställer",
-      description: "Läses upp för den som inte ser bilden, och används av sökmotorer.",
+      title: "Beskriv bilden",
+      description: "Skriv vad man ser, på engelska. Texten syns inte på sidan. Den läses upp för den som inte kan se bilden, och Google använder den.",
       type: "string",
       validation: (rule) => rule.custom((alt, { parent }) => !(parent as { asset?: unknown } | undefined)?.asset || Boolean(alt?.trim())
-        || "Beskriv bilden med några ord"),
+        || "Skriv några ord om vad man ser på bilden"),
     }),
   ],
 });
@@ -30,11 +30,11 @@ export const pictures = defineType({
     defineField({
       name: "items",
       title: "Bilder",
-      description: "En bild tar hela bredden i sina egna proportioner. Två bilder blir kvadrater bredvid varandra, tre blir stående.",
+      description: "Lägg till en, två eller tre. En bild fyller hela bredden och beskärs inte. Två bilder hamnar bredvid varandra som kvadrater. Tre bilder hamnar bredvid varandra i stående format.",
       type: "array",
       of: [defineArrayMember({ type: "picture" })],
       options: { layout: "grid" },
-      validation: (rule) => rule.required().min(1).max(3),
+      validation: (rule) => rule.required().min(1).max(3).error("Lägg till en, två eller tre bilder"),
     }),
   ],
   preview: {

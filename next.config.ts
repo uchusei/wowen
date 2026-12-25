@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const securityHeaders = [
-  { key: "Content-Security-Policy", value: "frame-ancestors 'self'; base-uri 'self'; object-src 'none'" },
+  // The Studio shows the site inside itself, and Sanity can show the Studio inside its dashboard.
+  { key: "Content-Security-Policy", value: "frame-ancestors 'self' https://*.sanity.io; base-uri 'self'; object-src 'none'" },
   { key: "Permissions-Policy", value: "camera=(), geolocation=(), microphone=()" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "X-Content-Type-Options", value: "nosniff" },

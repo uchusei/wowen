@@ -17,7 +17,7 @@ type PageMetadata = {
   title: string;
   /** The whole browser title, where it is not the page title followed by the site name. */
   fullTitle?: string;
-  /** Used when nothing is written under "Sök och delning" in the Studio. */
+  /** Used when nothing is written under "SEO" in the Studio. */
   description?: string | null;
   image?: (SanityImageSource & { asset?: unknown; alt?: string }) | null;
   seo?: Seo | null;
@@ -27,7 +27,7 @@ type PageMetadata = {
 /** Next.js replaces nested metadata objects per route, so every page needs its complete social metadata. */
 export async function pageMetadata({ version, path, title, fullTitle, description, image, seo, article }: PageMetadata): Promise<Metadata> {
   const settings = await getSettings(version);
-  const wholeTitle = seo?.title ? `${seo.title} – ${siteName}` : fullTitle ?? `${title} – ${siteName}`;
+  const wholeTitle = seo?.title ?? fullTitle ?? `${title} – ${siteName}`;
   const summary = seo?.description ?? description?.trim() ?? settings?.description ?? undefined;
   const source = [seo?.image, image, settings?.image].find((candidate) => candidate?.asset);
   const images = [{ url: source ? shareImage(source) : "/wowen-og-1200x630.png", ...size, alt: (source && "alt" in source && source.alt) || title }];

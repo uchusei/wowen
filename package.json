@@ -1,19 +1,43 @@
 {
-  "name": "wowen-portfolio",
+  "name": "wowen",
+  "version": "1.0.0",
   "private": true,
-  "version": "0.0.0",
-  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
+    "dev": "next dev",
+    "prebuild": "rm -rf .next/cache/fetch-cache",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint --max-warnings 0",
+    "typecheck": "next typegen && tsc --noEmit",
+    "typegen": "sanity schema extract --path=src/sanity/extracted-schema.json --force && sanity typegen generate",
+    "check": "npm run typegen && npm run lint && npm run typecheck && npm run build"
   },
   "dependencies": {
-    "react": "19.2.8",
-    "react-dom": "19.2.8"
+    "@sanity/client": "8.18.0",
+    "@sanity/icons": "5.4.1",
+    "@sanity/image-url": "2.2.0",
+    "@sanity/locale-sv-se": "1.2.41",
+    "@sanity/orderable-document-list": "3.0.4",
+    "@sanity/vision": "7.1.0",
+    "@wowen/design-system": "https://brand.wowen.se/downloads/wowen-design-system-0.1.0.tgz",
+    "next": "16.5.3",
+    "next-sanity": "13.6.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "sanity": "7.1.0",
+    "server-only": "0.0.1",
+    "styled-components": "6.7.0"
   },
   "devDependencies": {
-    "@vitejs/plugin-react": "6.1.1",
-    "vite": "8.2.2"
+    "@types/node": "24.13.3",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "eslint": "10.17.0",
+    "eslint-config-next": "16.5.3",
+    "schema-dts": "2.1.0",
+    "typescript": "5.9.3"
   }
 }

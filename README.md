@@ -25,7 +25,7 @@ The site runs without any secrets. To preview drafts, copy `.env.example` to `.e
 | --- | --- |
 | Content in the Studio | Press Publish. Sanity calls `/api/revalidate`, and the site shows the change shortly after. |
 | Code for the site | Push to `main`. Vercel builds it and puts it live. |
-| Code for the Studio | Run `npm run studio:deploy`. It needs `npx sanity login` once. |
+| Code for the Studio | Push to `main`. GitHub Actions builds it and puts it live at Sanity. |
 
 If Sanity cannot reach the site, the content is still fetched again every hour.
 
@@ -35,6 +35,7 @@ If Sanity cannot reach the site, the content is still fetched again every hour.
 2. **Sanity, API tokens:** create a token with the role Viewer. Save it in Vercel as `SANITY_API_READ_TOKEN`.
 3. **Vercel:** save a long random text as `SANITY_REVALIDATE_SECRET`.
 4. **Sanity, webhooks:** send `POST` to `https://www.wowen.se/api/revalidate` on create, update, and delete, with the projection `{_type}` and the same secret.
+5. **GitHub, Actions secrets:** create a token in Sanity with the role Deploy Studio, and save it as `SANITY_AUTH_TOKEN`.
 
 ## Folders
 

@@ -10,8 +10,6 @@ const eslintConfig = defineConfig([
     // Default ignores of eslint-config-next:
     ".next/**",
     "out/**",
-    "dist/**",
-    ".sanity/**",
     "build/**",
     "next-env.d.ts",
     // Generated from the content types by npm run typegen.

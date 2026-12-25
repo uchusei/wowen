@@ -10,11 +10,10 @@
     "prebuild": "rm -rf .next/cache/fetch-cache",
     "build": "next build",
     "start": "next start",
-    "studio": "sanity dev",
-    "studio:deploy": "sanity deploy --schema-required --yes",
     "lint": "eslint --max-warnings 0",
     "typecheck": "next typegen && tsc --noEmit",
     "typegen": "sanity schema extract --path=src/sanity/extracted-schema.json --force && sanity typegen generate",
+    "studio:register": "sanity deploy --external --schema-required --yes",
     "check": "npm run typegen && npm run lint && npm run typecheck && npm run build"
   },
   "dependencies": {

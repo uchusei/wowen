@@ -20,10 +20,6 @@
 # production
 /build
 
-# sanity
-/dist/
-/.sanity/
-
 # misc
 .DS_Store
 *.pem

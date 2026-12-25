@@ -4,7 +4,7 @@
 
 The website [www.wowen.se](https://www.wowen.se), built with Next.js, TypeScript, and Sanity ❤️
 
-Texts, pictures, and search metadata are written in Sanity Studio, at [wowen.sanity.studio](https://wowen.sanity.studio). Design, layout, and motion live in the code, and follow the [WOWEN Brand Guidelines](https://brand.wowen.se).
+Texts, pictures, and search metadata are written in Sanity Studio. Design, layout, and motion live in the code, and follow the [WOWEN Brand Guidelines](https://brand.wowen.se).
 
 ## Start
 
@@ -15,7 +15,7 @@ npm install
 npm run dev
 ```
 
-The site opens at http://localhost:3000. To work on the Studio, run `npm run studio` as well, and open http://localhost:3333.
+The site opens at http://localhost:3000, and the Studio at http://localhost:3000/studio.
 
 The site runs without any secrets. To preview drafts, copy `.env.example` to `.env.local` and fill it in.
 
@@ -24,14 +24,13 @@ The site runs without any secrets. To preview drafts, copy `.env.example` to `.e
 | You change | What happens |
 | --- | --- |
 | Content in the Studio | Press Publish. Sanity calls `/api/revalidate`, and the site shows the change shortly after. |
-| Code for the site | Push to `main`. Vercel builds it and puts it live. |
-| Code for the Studio | Run `npm run studio:deploy`. It needs `npx sanity login` once. |
+| Code, for the site or the Studio | Push to `main`. Vercel builds both and puts them live together. |
 
 If Sanity cannot reach the site, the content is still fetched again every hour.
 
 ## Set up once
 
-1. **Sanity, CORS origins:** add `http://localhost:3000`, `http://localhost:3333`, and `https://www.wowen.se`, and allow credentials for all.
+1. **Sanity, CORS origins:** add `http://localhost:3000` and `https://www.wowen.se`, and allow credentials for both.
 2. **Sanity, API tokens:** create a token with the role Viewer. Save it in Vercel as `SANITY_API_READ_TOKEN`.
 3. **Vercel:** save a long random text as `SANITY_REVALIDATE_SECRET`.
 4. **Sanity, webhooks:** send `POST` to `https://www.wowen.se/api/revalidate` on create, update, and delete, with the projection `{_type}` and the same secret.
@@ -41,6 +40,7 @@ If Sanity cannot reach the site, the content is still fetched again every hour.
 | Folder | Contains |
 | --- | --- |
 | `src/app/(site)` | The pages |
+| `src/app/(studio)` | Sanity Studio, at `/studio` |
 | `src/app/api` | Updates on publish, and the preview of drafts |
 | `src/components` | What the pages are built from |
 | `src/lib` | Motion, metadata, and other shared functions |
@@ -51,10 +51,9 @@ If Sanity cannot reach the site, the content is still fetched again every hour.
 
 | Command | Does |
 | --- | --- |
-| `npm run dev` | Starts the site on your computer |
-| `npm run studio` | Starts the Studio on your computer |
-| `npm run studio:deploy` | Puts the Studio live at Sanity |
+| `npm run dev` | Starts the site and the Studio on your computer |
 | `npm run typegen` | Updates the types after a change in `src/sanity` |
+| `npm run studio:register` | Tells Sanity about a change in `src/sanity/schema`. The Studio works without it, but Sanity's dashboard reads it. Needs `npx sanity login` once |
 | `npm run check` | Runs every check, and builds the site |
 
 ---

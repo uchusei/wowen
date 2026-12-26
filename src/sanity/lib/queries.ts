@@ -16,9 +16,13 @@ const href = /* groq */ `
 
 const shortText = /* groq */ `{ ..., markDefs[]{ ..., ${href} } }`;
 
+/** A picture, and the address of its video if it has one. */
+const picture = /* groq */ `{ ..., "videoUrl": video.asset->url }`;
+
 const longText = /* groq */ `{
   ...,
   _type == "block" => { ..., markDefs[]{ ..., ${href} } },
+  _type == "pictures" => { ..., items[]${picture} },
   _type == "visit" => { ..., link{ ${href} } },
   _type == "parts" => { ..., items[]{ ..., text[]${shortText} } }
 }`;
@@ -60,7 +64,7 @@ export const postsQuery = defineQuery(`*[_type == "post" && defined(slug.current
 }`);
 
 export const postQuery = defineQuery(`*[_type == "post" && slug.current == $slug][0]{
-  _id, _updatedAt, title, "slug": slug.current, publishedAt, picture, ${summary}, ${length}, body[]${longText}, seo
+  _id, _updatedAt, title, "slug": slug.current, publishedAt, picture${picture}, ${summary}, ${length}, body[]${longText}, seo
 }`);
 
 export const projectsQuery = defineQuery(`*[_type == "project" && defined(slug.current)] | order(orderRank asc){
@@ -68,7 +72,7 @@ export const projectsQuery = defineQuery(`*[_type == "project" && defined(slug.c
 }`);
 
 export const projectQuery = defineQuery(`*[_type == "project" && slug.current == $slug][0]{
-  _id, _createdAt, _updatedAt, name, "slug": slug.current, line, picture, facts[]{ _key, label, text, url }, body[]${longText}, seo
+  _id, _createdAt, _updatedAt, name, "slug": slug.current, line, picture${picture}, facts[]{ _key, label, text, url }, body[]${longText}, seo
 }`);
 
 export const redirectQuery = defineQuery(`*[_type == "redirect" && source in [$path, $path + "/"]][0]{ destination, isPermanent }`);

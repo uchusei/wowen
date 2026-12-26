@@ -15,7 +15,7 @@ type PageMetadata = {
   version: Version;
   path: string;
   title: string;
-  /** The whole browser title, where it is not the page title followed by the site name. */
+  /** The whole title, where it is not the page title followed by the site name. */
   fullTitle?: string;
   /** Used when nothing is written under "SEO" in the Studio. */
   description?: string | null;
@@ -31,7 +31,7 @@ export async function pageMetadata({ version, path, title, fullTitle, descriptio
   const summary = seo?.description ?? description?.trim() ?? settings?.description ?? undefined;
   const source = [seo?.image, image, settings?.image].find((candidate) => candidate?.asset);
   const images = [{ url: source ? shareImage(source) : "/wowen-og-1200x630.png", ...size, alt: (source && "alt" in source && source.alt) || title }];
-  const social = { title: seo?.title ?? title, description: summary, images };
+  const social = { title: wholeTitle, description: summary, images };
   return {
     title: { absolute: wholeTitle },
     description: summary,

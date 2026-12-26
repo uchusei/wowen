@@ -15,7 +15,7 @@ export const seo = defineType({
     defineField({
       name: "title",
       title: "Titel i Google",
-      description: "Står också i webbläsarens flik. Visas exakt som du skriver den. Lämnar du fältet tomt blir det sidans titel och WOWEN®, till exempel Deep Scrolling – WOWEN®.",
+      description: "Står också i webbläsarens flik och när någon delar sidan. Visas exakt som du skriver den. Lämnar du fältet tomt blir det sidans titel och WOWEN®, till exempel Deep Scrolling – WOWEN®.",
       type: "string",
       validation: (rule) => rule.max(60).warning("Google kortar ofta av titlar som är längre än 60 tecken"),
     }),

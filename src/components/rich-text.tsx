@@ -1,7 +1,7 @@
 import { PortableText, type PortableTextComponents } from "next-sanity";
 import type { ReactNode } from "react";
 import type { BehindTheSeamsQueryResult, HomeQueryResult } from "@/sanity/types";
-import { Arrow } from "./arrow";
+import { ArrowAfter } from "./arrow";
 import { Lit } from "./lit";
 import { Picture } from "./picture";
 import { SiteLink } from "./site-link";
@@ -51,7 +51,7 @@ const Parts = ({ items }: Pick<Block<"parts">, "items">) => (
 );
 
 const Visit = ({ label, link }: Pick<Block<"visit">, "label" | "link">) => link?.href && (
-  <p className="visit"><SiteLink className="out large" href={link.href}>{label}{link.href.startsWith("/") || <Arrow />}</SiteLink></p>
+  <p className="visit"><SiteLink className="out large" href={link.href}>{label}<ArrowAfter /></SiteLink></p>
 );
 
 type RichTextProps = {

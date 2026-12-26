@@ -509,15 +509,20 @@ footer {
   color: var(--wowen-text-primary);
 }
 .out {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35em;
+  display: inline-block;
   color: inherit;
+  overflow-wrap: anywhere;
   text-decoration: none;
 }
+.arrow-after {
+  white-space: nowrap;
+}
 .out svg {
+  display: inline-block;
   width: 0.75em;
   height: 0.75em;
+  margin-inline-start: 0.35em;
+  vertical-align: -0.03em;
   fill: none;
   stroke: currentColor;
   stroke-linecap: round;

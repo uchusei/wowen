@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ViewTransition } from "react";
-import { Arrow } from "@/components/arrow";
+import { ArrowAfter } from "@/components/arrow";
 import { BackLink } from "@/components/back-link";
 import { Content } from "@/components/content";
 import { Drifting } from "@/components/drifting";
@@ -74,7 +74,7 @@ export default function ProjectPage({ params }: PageProps<"/loose-threads/[slug]
                       {project.facts.map(({ _key, label, text, url }) => (
                         <div key={_key}>
                           <dt>{label}</dt>
-                          <dd>{url ? <SiteLink className="out" href={url}>{text}<Arrow /></SiteLink> : text}</dd>
+                          <dd>{url ? <SiteLink className="out" href={url}>{text}<ArrowAfter /></SiteLink> : text}</dd>
                         </div>
                       ))}
                     </dl>

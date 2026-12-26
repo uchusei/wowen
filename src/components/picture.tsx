@@ -1,9 +1,11 @@
 import { Image, isImageWithAsset } from "next-sanity/image";
 import { urlFor } from "@/sanity/lib/image";
 import type { Picture as PictureValue } from "@/sanity/types";
+import { MovingPicture } from "./moving-picture";
 
 type PictureProps = {
-  picture: PictureValue;
+  /** With the address of its video, if it should move. */
+  picture: PictureValue & { videoUrl?: string | null };
   /** Width and height. Without them, the picture keeps its own proportions. */
   ratio?: [number, number];
   sizes: string;
@@ -17,5 +19,10 @@ type PictureProps = {
 export function Picture({ picture, ratio, sizes, isFirst, isDecorative }: PictureProps) {
   if (!isImageWithAsset(picture)) return null;
   const url = ratio ? urlFor(picture).width(1920).height(Math.round((1920 * ratio[1]) / ratio[0])) : urlFor(picture);
-  return <Image src={url.url()} alt={isDecorative ? "" : picture.alt ?? ""} sizes={sizes} quality={90} preload={isFirst} />;
+  return (
+    <>
+      <Image src={url.url()} alt={isDecorative ? "" : picture.alt ?? ""} sizes={sizes} quality={90} preload={isFirst} />
+      {picture.videoUrl && <MovingPicture src={picture.videoUrl} />}
+    </>
+  );
 }

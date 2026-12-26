@@ -70,6 +70,13 @@ export type Pictures = {
   >;
 };
 
+export type SanityFileAssetReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "sanity.fileAsset";
+};
+
 export type Picture = {
   _type: "picture";
   asset?: SanityImageAssetReference;
@@ -77,6 +84,11 @@ export type Picture = {
   hotspot?: SanityImageHotspot;
   crop?: SanityImageCrop;
   alt?: string;
+  video?: {
+    asset?: SanityFileAssetReference;
+    media?: unknown;
+    _type: "file";
+  };
 };
 
 export type Parts = {
@@ -430,6 +442,7 @@ export type AllSanitySchemaTypes =
   | SanityImageAssetReference
   | Seo
   | Pictures
+  | SanityFileAssetReference
   | Picture
   | Parts
   | LongText
@@ -536,7 +549,7 @@ export type HomeQueryResult = {
 
 // Source: src/sanity/lib/queries.ts
 // Variable: behindTheSeamsQuery
-// Query: *[_type == "behindTheSeams" && _id == "behindTheSeams"][0]{  _createdAt, _updatedAt, title, facts, opening[]{  ...,  _type == "block" => { ..., markDefs[]{ ...,   "href": coalesce(url, internal->{    "path": select(      _type == "home" => "/",      _type == "behindTheSeams" => "/behind-the-seams",      _type == "deepScrolling" => "/deep-scrolling",      _type == "looseThreads" => "/loose-threads",      _type == "post" => "/deep-scrolling/" + slug.current,      _type == "project" => "/loose-threads/" + slug.current    )  }.path) } },  _type == "visit" => { ..., link{   "href": coalesce(url, internal->{    "path": select(      _type == "home" => "/",      _type == "behindTheSeams" => "/behind-the-seams",      _type == "deepScrolling" => "/deep-scrolling",      _type == "looseThreads" => "/loose-threads",      _type == "post" => "/deep-scrolling/" + slug.current,      _type == "project" => "/loose-threads/" + slug.current    )  }.path) } },  _type == "parts" => { ..., items[]{ ..., text[]{ ..., markDefs[]{ ...,   "href": coalesce(url, internal->{    "path": select(      _type == "home" => "/",      _type == "behindTheSeams" => "/behind-the-seams",      _type == "deepScrolling" => "/deep-scrolling",      _type == "looseThreads" => "/loose-threads",      _type == "post" => "/deep-scrolling/" + slug.current,      _type == "project" => "/loose-threads/" + slug.current    )  }.path) } } } }}, body[]{  ...,  _type == "block" => { ..., markDefs[]{ ...,   "href": coalesce(url, internal->{    "path": select(      _type == "home" => "/",      _type == "behindTheSeams" => "/behind-the-seams",      _type == "deepScrolling" => "/deep-scrolling",      _type == "looseThreads" => "/loose-threads",      _type == "post" => "/deep-scrolling/" + slug.current,      _type == "project" => "/loose-threads/" + slug.current    )  }.path) } },  _type == "visit" => { ..., link{   "href": coalesce(url, internal->{    "path": select(      _type == "home" => "/",      _type == "behindTheSeams" => "/behind-the-seams",      _type == "deepScrolling" => "/deep-scrolling",      _type == "looseThreads" => "/loose-threads",      _type == "post" => "/deep-scrolling/" + slug.current,      _type == "project" => "/loose-threads/" + slug.current    )  }.path) } },  _type == "parts" => { ..., items[]{ ..., text[]{ ..., markDefs[]{ ...,   "href": coalesce(url, internal->{    "path": select(      _type == "home" => "/",      _type == "behindTheSeams" => "/behind-the-seams",      _type == "deepScrolling" => "/deep-scrolling",      _type == "looseThreads" => "/loose-threads",      _type == "post" => "/deep-scrolling/" + slug.current,      _type == "project" => "/loose-threads/" + slug.current    )  }.path) } } } }}, ending{ label, text, link{   "href": coalesce(url, internal->{    "path": select(      _type == "home" => "/",      _type == "behindTheSeams" => "/behind-the-seams",      _type == "deepScrolling" => "/deep-scrolling",      _type == "looseThreads" => "/loose-threads",      _type == "post" => "/deep-scrolling/" + slug.current,      _type == "project" => "/loose-threads/" + slug.current    )  }.path) } }, seo}
+// Query: *[_type == "behindTheSeams" && _id == "behindTheSeams"][0]{  _createdAt, _updatedAt, title, facts, opening[]{  ...,  _type == "block" => { ..., markDefs[]{ ...,   "href": coalesce(url, internal->{    "path": select(      _type == "home" => "/",      _type == "behindTheSeams" => "/behind-the-seams",      _type == "deepScrolling" => "/deep-scrolling",      _type == "looseThreads" => "/loose-threads",      _type == "post" => "/deep-scrolling/" + slug.current,      _type == "project" => "/loose-threads/" + slug.current    )  }.path) } },  _type == "pictures" => { ..., items[]{ ..., "videoUrl": video.asset->url } },  _type == "visit" => { ..., link{   "href": coalesce(url, internal->{    "path": select(      _type == "home" => "/",      _type == "behindTheSeams" => "/behind-the-seams",      _type == "deepScrolling" => "/deep-scrolling",      _type == "looseThreads" => "/loose-threads",      _type == "post" => "/deep-scrolling/" + slug.current,      _type == "project" => "/loose-threads/" + slug.current    )  }.path) } },  _type == "parts" => { ..., items[]{ ..., text[]{ ..., markDefs[]{ ...,   "href": coalesce(url, internal->{    "path": select(      _type == "home" => "/",      _type == "behindTheSeams" => "/behind-the-seams",      _type == "deepScrolling" => "/deep-scrolling",      _type == "looseThreads" => "/loose-threads",      _type == "post" => "/deep-scrolling/" + slug.current,      _type == "project" => "/loose-threads/" + slug.current    )  }.path) } } } }}, body[]{  ...,  _type == "block" => { ..., markDefs[]{ ...,   "href": coalesce(url, internal->{    "path": select(      _type == "home" => "/",      _type == "behindTheSeams" => "/behind-the-seams",      _type == "deepScrolling" => "/deep-scrolling",      _type == "looseThreads" => "/loose-threads",      _type == "post" => "/deep-scrolling/" + slug.current,      _type == "project" => "/loose-threads/" + slug.current    )  }.path) } },  _type == "pictures" => { ..., items[]{ ..., "videoUrl": video.asset->url } },  _type == "visit" => { ..., link{   "href": coalesce(url, internal->{    "path": select(      _type == "home" => "/",      _type == "behindTheSeams" => "/behind-the-seams",      _type == "deepScrolling" => "/deep-scrolling",      _type == "looseThreads" => "/loose-threads",      _type == "post" => "/deep-scrolling/" + slug.current,      _type == "project" => "/loose-threads/" + slug.current    )  }.path) } },  _type == "parts" => { ..., items[]{ ..., text[]{ ..., markDefs[]{ ...,   "href": coalesce(url, internal->{    "path": select(      _type == "home" => "/",      _type == "behindTheSeams" => "/behind-the-seams",      _type == "deepScrolling" => "/deep-scrolling",      _type == "looseThreads" => "/loose-threads",      _type == "post" => "/deep-scrolling/" + slug.current,      _type == "project" => "/loose-threads/" + slug.current    )  }.path) } } } }}, ending{ label, text, link{   "href": coalesce(url, internal->{    "path": select(      _type == "home" => "/",      _type == "behindTheSeams" => "/behind-the-seams",      _type == "deepScrolling" => "/deep-scrolling",      _type == "looseThreads" => "/loose-threads",      _type == "post" => "/deep-scrolling/" + slug.current,      _type == "project" => "/loose-threads/" + slug.current    )  }.path) } }, seo}
 export type BehindTheSeamsQueryResult = {
   _createdAt: string;
   _updatedAt: string;
@@ -619,11 +632,21 @@ export type BehindTheSeamsQueryResult = {
     | {
         _key: string;
         _type: "pictures";
-        items?: Array<
-          {
-            _key: string;
-          } & Picture
-        >;
+        items: Array<{
+          _key: string;
+          _type: "picture";
+          asset?: SanityImageAssetReference;
+          media?: unknown;
+          hotspot?: SanityImageHotspot;
+          crop?: SanityImageCrop;
+          alt?: string;
+          video?: {
+            asset?: SanityFileAssetReference;
+            media?: unknown;
+            _type: "file";
+          };
+          videoUrl: string | null;
+        }> | null;
       }
     | {
         _key: string;
@@ -717,11 +740,21 @@ export type BehindTheSeamsQueryResult = {
     | {
         _key: string;
         _type: "pictures";
-        items?: Array<
-          {
-            _key: string;
-          } & Picture
-        >;
+        items: Array<{
+          _key: string;
+          _type: "picture";
+          asset?: SanityImageAssetReference;
+          media?: unknown;
+          hotspot?: SanityImageHotspot;
+          crop?: SanityImageCrop;
+          alt?: string;
+          video?: {
+            asset?: SanityFileAssetReference;
+            media?: unknown;
+            _type: "file";
+          };
+          videoUrl: string | null;
+        }> | null;
       }
     | {
         _key: string;
@@ -813,14 +846,27 @@ export type PostsQueryResult = Array<{
 
 // Source: src/sanity/lib/queries.ts
 // Variable: postQuery
-// Query: *[_type == "post" && slug.current == $slug][0]{  _id, _updatedAt, title, "slug": slug.current, publishedAt, picture, "summary": coalesce(excerpt, pt::text(body[_type == "block" && style == "normal"][0])),   "words": count(string::split(pt::text(body), " ")),  "shape": body[]{ "kind": coalesce(style, _type), "characters": length(coalesce(pt::text(@), "")) }, body[]{  ...,  _type == "block" => { ..., markDefs[]{ ...,   "href": coalesce(url, internal->{    "path": select(      _type == "home" => "/",      _type == "behindTheSeams" => "/behind-the-seams",      _type == "deepScrolling" => "/deep-scrolling",      _type == "looseThreads" => "/loose-threads",      _type == "post" => "/deep-scrolling/" + slug.current,      _type == "project" => "/loose-threads/" + slug.current    )  }.path) } },  _type == "visit" => { ..., link{   "href": coalesce(url, internal->{    "path": select(      _type == "home" => "/",      _type == "behindTheSeams" => "/behind-the-seams",      _type == "deepScrolling" => "/deep-scrolling",      _type == "looseThreads" => "/loose-threads",      _type == "post" => "/deep-scrolling/" + slug.current,      _type == "project" => "/loose-threads/" + slug.current    )  }.path) } },  _type == "parts" => { ..., items[]{ ..., text[]{ ..., markDefs[]{ ...,   "href": coalesce(url, internal->{    "path": select(      _type == "home" => "/",      _type == "behindTheSeams" => "/behind-the-seams",      _type == "deepScrolling" => "/deep-scrolling",      _type == "looseThreads" => "/loose-threads",      _type == "post" => "/deep-scrolling/" + slug.current,      _type == "project" => "/loose-threads/" + slug.current    )  }.path) } } } }}, seo}
+// Query: *[_type == "post" && slug.current == $slug][0]{  _id, _updatedAt, title, "slug": slug.current, publishedAt, picture{ ..., "videoUrl": video.asset->url }, "summary": coalesce(excerpt, pt::text(body[_type == "block" && style == "normal"][0])),   "words": count(string::split(pt::text(body), " ")),  "shape": body[]{ "kind": coalesce(style, _type), "characters": length(coalesce(pt::text(@), "")) }, body[]{  ...,  _type == "block" => { ..., markDefs[]{ ...,   "href": coalesce(url, internal->{    "path": select(      _type == "home" => "/",      _type == "behindTheSeams" => "/behind-the-seams",      _type == "deepScrolling" => "/deep-scrolling",      _type == "looseThreads" => "/loose-threads",      _type == "post" => "/deep-scrolling/" + slug.current,      _type == "project" => "/loose-threads/" + slug.current    )  }.path) } },  _type == "pictures" => { ..., items[]{ ..., "videoUrl": video.asset->url } },  _type == "visit" => { ..., link{   "href": coalesce(url, internal->{    "path": select(      _type == "home" => "/",      _type == "behindTheSeams" => "/behind-the-seams",      _type == "deepScrolling" => "/deep-scrolling",      _type == "looseThreads" => "/loose-threads",      _type == "post" => "/deep-scrolling/" + slug.current,      _type == "project" => "/loose-threads/" + slug.current    )  }.path) } },  _type == "parts" => { ..., items[]{ ..., text[]{ ..., markDefs[]{ ...,   "href": coalesce(url, internal->{    "path": select(      _type == "home" => "/",      _type == "behindTheSeams" => "/behind-the-seams",      _type == "deepScrolling" => "/deep-scrolling",      _type == "looseThreads" => "/loose-threads",      _type == "post" => "/deep-scrolling/" + slug.current,      _type == "project" => "/loose-threads/" + slug.current    )  }.path) } } } }}, seo}
 export type PostQueryResult = {
   _id: string;
   _updatedAt: string;
   title: string | null;
   slug: string | null;
   publishedAt: string | null;
-  picture: Picture | null;
+  picture: {
+    _type: "picture";
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt?: string;
+    video?: {
+      asset?: SanityFileAssetReference;
+      media?: unknown;
+      _type: "file";
+    };
+    videoUrl: string | null;
+  } | null;
   summary: string;
   words: number;
   shape: Array<
@@ -918,11 +964,21 @@ export type PostQueryResult = {
     | {
         _key: string;
         _type: "pictures";
-        items?: Array<
-          {
-            _key: string;
-          } & Picture
-        >;
+        items: Array<{
+          _key: string;
+          _type: "picture";
+          asset?: SanityImageAssetReference;
+          media?: unknown;
+          hotspot?: SanityImageHotspot;
+          crop?: SanityImageCrop;
+          alt?: string;
+          video?: {
+            asset?: SanityFileAssetReference;
+            media?: unknown;
+            _type: "file";
+          };
+          videoUrl: string | null;
+        }> | null;
       }
     | {
         _key: string;
@@ -956,7 +1012,7 @@ export type ProjectsQueryResult = Array<{
 
 // Source: src/sanity/lib/queries.ts
 // Variable: projectQuery
-// Query: *[_type == "project" && slug.current == $slug][0]{  _id, _createdAt, _updatedAt, name, "slug": slug.current, line, picture, facts[]{ _key, label, text, url }, body[]{  ...,  _type == "block" => { ..., markDefs[]{ ...,   "href": coalesce(url, internal->{    "path": select(      _type == "home" => "/",      _type == "behindTheSeams" => "/behind-the-seams",      _type == "deepScrolling" => "/deep-scrolling",      _type == "looseThreads" => "/loose-threads",      _type == "post" => "/deep-scrolling/" + slug.current,      _type == "project" => "/loose-threads/" + slug.current    )  }.path) } },  _type == "visit" => { ..., link{   "href": coalesce(url, internal->{    "path": select(      _type == "home" => "/",      _type == "behindTheSeams" => "/behind-the-seams",      _type == "deepScrolling" => "/deep-scrolling",      _type == "looseThreads" => "/loose-threads",      _type == "post" => "/deep-scrolling/" + slug.current,      _type == "project" => "/loose-threads/" + slug.current    )  }.path) } },  _type == "parts" => { ..., items[]{ ..., text[]{ ..., markDefs[]{ ...,   "href": coalesce(url, internal->{    "path": select(      _type == "home" => "/",      _type == "behindTheSeams" => "/behind-the-seams",      _type == "deepScrolling" => "/deep-scrolling",      _type == "looseThreads" => "/loose-threads",      _type == "post" => "/deep-scrolling/" + slug.current,      _type == "project" => "/loose-threads/" + slug.current    )  }.path) } } } }}, seo}
+// Query: *[_type == "project" && slug.current == $slug][0]{  _id, _createdAt, _updatedAt, name, "slug": slug.current, line, picture{ ..., "videoUrl": video.asset->url }, facts[]{ _key, label, text, url }, body[]{  ...,  _type == "block" => { ..., markDefs[]{ ...,   "href": coalesce(url, internal->{    "path": select(      _type == "home" => "/",      _type == "behindTheSeams" => "/behind-the-seams",      _type == "deepScrolling" => "/deep-scrolling",      _type == "looseThreads" => "/loose-threads",      _type == "post" => "/deep-scrolling/" + slug.current,      _type == "project" => "/loose-threads/" + slug.current    )  }.path) } },  _type == "pictures" => { ..., items[]{ ..., "videoUrl": video.asset->url } },  _type == "visit" => { ..., link{   "href": coalesce(url, internal->{    "path": select(      _type == "home" => "/",      _type == "behindTheSeams" => "/behind-the-seams",      _type == "deepScrolling" => "/deep-scrolling",      _type == "looseThreads" => "/loose-threads",      _type == "post" => "/deep-scrolling/" + slug.current,      _type == "project" => "/loose-threads/" + slug.current    )  }.path) } },  _type == "parts" => { ..., items[]{ ..., text[]{ ..., markDefs[]{ ...,   "href": coalesce(url, internal->{    "path": select(      _type == "home" => "/",      _type == "behindTheSeams" => "/behind-the-seams",      _type == "deepScrolling" => "/deep-scrolling",      _type == "looseThreads" => "/loose-threads",      _type == "post" => "/deep-scrolling/" + slug.current,      _type == "project" => "/loose-threads/" + slug.current    )  }.path) } } } }}, seo}
 export type ProjectQueryResult = {
   _id: string;
   _createdAt: string;
@@ -964,7 +1020,20 @@ export type ProjectQueryResult = {
   name: string | null;
   slug: string | null;
   line: string | null;
-  picture: Picture | null;
+  picture: {
+    _type: "picture";
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt?: string;
+    video?: {
+      asset?: SanityFileAssetReference;
+      media?: unknown;
+      _type: "file";
+    };
+    videoUrl: string | null;
+  } | null;
   facts: Array<{
     _key: string;
     label: string | null;
@@ -1048,11 +1117,21 @@ export type ProjectQueryResult = {
     | {
         _key: string;
         _type: "pictures";
-        items?: Array<
-          {
-            _key: string;
-          } & Picture
-        >;
+        items: Array<{
+          _key: string;
+          _type: "picture";
+          asset?: SanityImageAssetReference;
+          media?: unknown;
+          hotspot?: SanityImageHotspot;
+          crop?: SanityImageCrop;
+          alt?: string;
+          video?: {
+            asset?: SanityFileAssetReference;
+            media?: unknown;
+            _type: "file";
+          };
+          videoUrl: string | null;
+        }> | null;
       }
     | {
         _key: string;
@@ -1085,13 +1164,13 @@ declare global {
   interface SanityQueries {
     '*[_type == "settings" && _id == "settings"][0]{\n  contactLinks[]{ _key, label, text, url },\n  footerLinks[]{ _key, label, link{ \n  "href": coalesce(url, internal->{\n    "path": select(\n      _type == "home" => "/",\n      _type == "behindTheSeams" => "/behind-the-seams",\n      _type == "deepScrolling" => "/deep-scrolling",\n      _type == "looseThreads" => "/loose-threads",\n      _type == "post" => "/deep-scrolling/" + slug.current,\n      _type == "project" => "/loose-threads/" + slug.current\n    )\n  }.path)\n } },\n  description,\n  image\n}': SettingsQueryResult;
     '*[_type == "home" && _id == "home"][0]{\n  _updatedAt, heading, text[]{ ..., markDefs[]{ ..., \n  "href": coalesce(url, internal->{\n    "path": select(\n      _type == "home" => "/",\n      _type == "behindTheSeams" => "/behind-the-seams",\n      _type == "deepScrolling" => "/deep-scrolling",\n      _type == "looseThreads" => "/loose-threads",\n      _type == "post" => "/deep-scrolling/" + slug.current,\n      _type == "project" => "/loose-threads/" + slug.current\n    )\n  }.path)\n } }, seo\n}': HomeQueryResult;
-    '*[_type == "behindTheSeams" && _id == "behindTheSeams"][0]{\n  _createdAt, _updatedAt, title, facts, opening[]{\n  ...,\n  _type == "block" => { ..., markDefs[]{ ..., \n  "href": coalesce(url, internal->{\n    "path": select(\n      _type == "home" => "/",\n      _type == "behindTheSeams" => "/behind-the-seams",\n      _type == "deepScrolling" => "/deep-scrolling",\n      _type == "looseThreads" => "/loose-threads",\n      _type == "post" => "/deep-scrolling/" + slug.current,\n      _type == "project" => "/loose-threads/" + slug.current\n    )\n  }.path)\n } },\n  _type == "visit" => { ..., link{ \n  "href": coalesce(url, internal->{\n    "path": select(\n      _type == "home" => "/",\n      _type == "behindTheSeams" => "/behind-the-seams",\n      _type == "deepScrolling" => "/deep-scrolling",\n      _type == "looseThreads" => "/loose-threads",\n      _type == "post" => "/deep-scrolling/" + slug.current,\n      _type == "project" => "/loose-threads/" + slug.current\n    )\n  }.path)\n } },\n  _type == "parts" => { ..., items[]{ ..., text[]{ ..., markDefs[]{ ..., \n  "href": coalesce(url, internal->{\n    "path": select(\n      _type == "home" => "/",\n      _type == "behindTheSeams" => "/behind-the-seams",\n      _type == "deepScrolling" => "/deep-scrolling",\n      _type == "looseThreads" => "/loose-threads",\n      _type == "post" => "/deep-scrolling/" + slug.current,\n      _type == "project" => "/loose-threads/" + slug.current\n    )\n  }.path)\n } } } }\n}, body[]{\n  ...,\n  _type == "block" => { ..., markDefs[]{ ..., \n  "href": coalesce(url, internal->{\n    "path": select(\n      _type == "home" => "/",\n      _type == "behindTheSeams" => "/behind-the-seams",\n      _type == "deepScrolling" => "/deep-scrolling",\n      _type == "looseThreads" => "/loose-threads",\n      _type == "post" => "/deep-scrolling/" + slug.current,\n      _type == "project" => "/loose-threads/" + slug.current\n    )\n  }.path)\n } },\n  _type == "visit" => { ..., link{ \n  "href": coalesce(url, internal->{\n    "path": select(\n      _type == "home" => "/",\n      _type == "behindTheSeams" => "/behind-the-seams",\n      _type == "deepScrolling" => "/deep-scrolling",\n      _type == "looseThreads" => "/loose-threads",\n      _type == "post" => "/deep-scrolling/" + slug.current,\n      _type == "project" => "/loose-threads/" + slug.current\n    )\n  }.path)\n } },\n  _type == "parts" => { ..., items[]{ ..., text[]{ ..., markDefs[]{ ..., \n  "href": coalesce(url, internal->{\n    "path": select(\n      _type == "home" => "/",\n      _type == "behindTheSeams" => "/behind-the-seams",\n      _type == "deepScrolling" => "/deep-scrolling",\n      _type == "looseThreads" => "/loose-threads",\n      _type == "post" => "/deep-scrolling/" + slug.current,\n      _type == "project" => "/loose-threads/" + slug.current\n    )\n  }.path)\n } } } }\n}, ending{ label, text, link{ \n  "href": coalesce(url, internal->{\n    "path": select(\n      _type == "home" => "/",\n      _type == "behindTheSeams" => "/behind-the-seams",\n      _type == "deepScrolling" => "/deep-scrolling",\n      _type == "looseThreads" => "/loose-threads",\n      _type == "post" => "/deep-scrolling/" + slug.current,\n      _type == "project" => "/loose-threads/" + slug.current\n    )\n  }.path)\n } }, seo\n}': BehindTheSeamsQueryResult;
+    '*[_type == "behindTheSeams" && _id == "behindTheSeams"][0]{\n  _createdAt, _updatedAt, title, facts, opening[]{\n  ...,\n  _type == "block" => { ..., markDefs[]{ ..., \n  "href": coalesce(url, internal->{\n    "path": select(\n      _type == "home" => "/",\n      _type == "behindTheSeams" => "/behind-the-seams",\n      _type == "deepScrolling" => "/deep-scrolling",\n      _type == "looseThreads" => "/loose-threads",\n      _type == "post" => "/deep-scrolling/" + slug.current,\n      _type == "project" => "/loose-threads/" + slug.current\n    )\n  }.path)\n } },\n  _type == "pictures" => { ..., items[]{ ..., "videoUrl": video.asset->url } },\n  _type == "visit" => { ..., link{ \n  "href": coalesce(url, internal->{\n    "path": select(\n      _type == "home" => "/",\n      _type == "behindTheSeams" => "/behind-the-seams",\n      _type == "deepScrolling" => "/deep-scrolling",\n      _type == "looseThreads" => "/loose-threads",\n      _type == "post" => "/deep-scrolling/" + slug.current,\n      _type == "project" => "/loose-threads/" + slug.current\n    )\n  }.path)\n } },\n  _type == "parts" => { ..., items[]{ ..., text[]{ ..., markDefs[]{ ..., \n  "href": coalesce(url, internal->{\n    "path": select(\n      _type == "home" => "/",\n      _type == "behindTheSeams" => "/behind-the-seams",\n      _type == "deepScrolling" => "/deep-scrolling",\n      _type == "looseThreads" => "/loose-threads",\n      _type == "post" => "/deep-scrolling/" + slug.current,\n      _type == "project" => "/loose-threads/" + slug.current\n    )\n  }.path)\n } } } }\n}, body[]{\n  ...,\n  _type == "block" => { ..., markDefs[]{ ..., \n  "href": coalesce(url, internal->{\n    "path": select(\n      _type == "home" => "/",\n      _type == "behindTheSeams" => "/behind-the-seams",\n      _type == "deepScrolling" => "/deep-scrolling",\n      _type == "looseThreads" => "/loose-threads",\n      _type == "post" => "/deep-scrolling/" + slug.current,\n      _type == "project" => "/loose-threads/" + slug.current\n    )\n  }.path)\n } },\n  _type == "pictures" => { ..., items[]{ ..., "videoUrl": video.asset->url } },\n  _type == "visit" => { ..., link{ \n  "href": coalesce(url, internal->{\n    "path": select(\n      _type == "home" => "/",\n      _type == "behindTheSeams" => "/behind-the-seams",\n      _type == "deepScrolling" => "/deep-scrolling",\n      _type == "looseThreads" => "/loose-threads",\n      _type == "post" => "/deep-scrolling/" + slug.current,\n      _type == "project" => "/loose-threads/" + slug.current\n    )\n  }.path)\n } },\n  _type == "parts" => { ..., items[]{ ..., text[]{ ..., markDefs[]{ ..., \n  "href": coalesce(url, internal->{\n    "path": select(\n      _type == "home" => "/",\n      _type == "behindTheSeams" => "/behind-the-seams",\n      _type == "deepScrolling" => "/deep-scrolling",\n      _type == "looseThreads" => "/loose-threads",\n      _type == "post" => "/deep-scrolling/" + slug.current,\n      _type == "project" => "/loose-threads/" + slug.current\n    )\n  }.path)\n } } } }\n}, ending{ label, text, link{ \n  "href": coalesce(url, internal->{\n    "path": select(\n      _type == "home" => "/",\n      _type == "behindTheSeams" => "/behind-the-seams",\n      _type == "deepScrolling" => "/deep-scrolling",\n      _type == "looseThreads" => "/loose-threads",\n      _type == "post" => "/deep-scrolling/" + slug.current,\n      _type == "project" => "/loose-threads/" + slug.current\n    )\n  }.path)\n } }, seo\n}': BehindTheSeamsQueryResult;
     '*[_type == "deepScrolling" && _id == "deepScrolling"][0]{\n  _updatedAt, title, intro, ending, seo\n}': DeepScrollingQueryResult;
     '*[_type == "looseThreads" && _id == "looseThreads"][0]{\n  _updatedAt, title, intro, seo\n}': LooseThreadsQueryResult;
     '*[_type == "post" && defined(slug.current)] | order(publishedAt desc, _createdAt desc){\n  _id, _updatedAt, title, "slug": slug.current, publishedAt, picture, "summary": coalesce(excerpt, pt::text(body[_type == "block" && style == "normal"][0])), \n  "words": count(string::split(pt::text(body), " ")),\n  "shape": body[]{ "kind": coalesce(style, _type), "characters": length(coalesce(pt::text(@), "")) }\n, "isHidden": seo.isHidden\n}': PostsQueryResult;
-    '*[_type == "post" && slug.current == $slug][0]{\n  _id, _updatedAt, title, "slug": slug.current, publishedAt, picture, "summary": coalesce(excerpt, pt::text(body[_type == "block" && style == "normal"][0])), \n  "words": count(string::split(pt::text(body), " ")),\n  "shape": body[]{ "kind": coalesce(style, _type), "characters": length(coalesce(pt::text(@), "")) }\n, body[]{\n  ...,\n  _type == "block" => { ..., markDefs[]{ ..., \n  "href": coalesce(url, internal->{\n    "path": select(\n      _type == "home" => "/",\n      _type == "behindTheSeams" => "/behind-the-seams",\n      _type == "deepScrolling" => "/deep-scrolling",\n      _type == "looseThreads" => "/loose-threads",\n      _type == "post" => "/deep-scrolling/" + slug.current,\n      _type == "project" => "/loose-threads/" + slug.current\n    )\n  }.path)\n } },\n  _type == "visit" => { ..., link{ \n  "href": coalesce(url, internal->{\n    "path": select(\n      _type == "home" => "/",\n      _type == "behindTheSeams" => "/behind-the-seams",\n      _type == "deepScrolling" => "/deep-scrolling",\n      _type == "looseThreads" => "/loose-threads",\n      _type == "post" => "/deep-scrolling/" + slug.current,\n      _type == "project" => "/loose-threads/" + slug.current\n    )\n  }.path)\n } },\n  _type == "parts" => { ..., items[]{ ..., text[]{ ..., markDefs[]{ ..., \n  "href": coalesce(url, internal->{\n    "path": select(\n      _type == "home" => "/",\n      _type == "behindTheSeams" => "/behind-the-seams",\n      _type == "deepScrolling" => "/deep-scrolling",\n      _type == "looseThreads" => "/loose-threads",\n      _type == "post" => "/deep-scrolling/" + slug.current,\n      _type == "project" => "/loose-threads/" + slug.current\n    )\n  }.path)\n } } } }\n}, seo\n}': PostQueryResult;
+    '*[_type == "post" && slug.current == $slug][0]{\n  _id, _updatedAt, title, "slug": slug.current, publishedAt, picture{ ..., "videoUrl": video.asset->url }, "summary": coalesce(excerpt, pt::text(body[_type == "block" && style == "normal"][0])), \n  "words": count(string::split(pt::text(body), " ")),\n  "shape": body[]{ "kind": coalesce(style, _type), "characters": length(coalesce(pt::text(@), "")) }\n, body[]{\n  ...,\n  _type == "block" => { ..., markDefs[]{ ..., \n  "href": coalesce(url, internal->{\n    "path": select(\n      _type == "home" => "/",\n      _type == "behindTheSeams" => "/behind-the-seams",\n      _type == "deepScrolling" => "/deep-scrolling",\n      _type == "looseThreads" => "/loose-threads",\n      _type == "post" => "/deep-scrolling/" + slug.current,\n      _type == "project" => "/loose-threads/" + slug.current\n    )\n  }.path)\n } },\n  _type == "pictures" => { ..., items[]{ ..., "videoUrl": video.asset->url } },\n  _type == "visit" => { ..., link{ \n  "href": coalesce(url, internal->{\n    "path": select(\n      _type == "home" => "/",\n      _type == "behindTheSeams" => "/behind-the-seams",\n      _type == "deepScrolling" => "/deep-scrolling",\n      _type == "looseThreads" => "/loose-threads",\n      _type == "post" => "/deep-scrolling/" + slug.current,\n      _type == "project" => "/loose-threads/" + slug.current\n    )\n  }.path)\n } },\n  _type == "parts" => { ..., items[]{ ..., text[]{ ..., markDefs[]{ ..., \n  "href": coalesce(url, internal->{\n    "path": select(\n      _type == "home" => "/",\n      _type == "behindTheSeams" => "/behind-the-seams",\n      _type == "deepScrolling" => "/deep-scrolling",\n      _type == "looseThreads" => "/loose-threads",\n      _type == "post" => "/deep-scrolling/" + slug.current,\n      _type == "project" => "/loose-threads/" + slug.current\n    )\n  }.path)\n } } } }\n}, seo\n}': PostQueryResult;
     '*[_type == "project" && defined(slug.current)] | order(orderRank asc){\n  _id, _updatedAt, name, "slug": slug.current, line, "isHidden": seo.isHidden\n}': ProjectsQueryResult;
-    '*[_type == "project" && slug.current == $slug][0]{\n  _id, _createdAt, _updatedAt, name, "slug": slug.current, line, picture, facts[]{ _key, label, text, url }, body[]{\n  ...,\n  _type == "block" => { ..., markDefs[]{ ..., \n  "href": coalesce(url, internal->{\n    "path": select(\n      _type == "home" => "/",\n      _type == "behindTheSeams" => "/behind-the-seams",\n      _type == "deepScrolling" => "/deep-scrolling",\n      _type == "looseThreads" => "/loose-threads",\n      _type == "post" => "/deep-scrolling/" + slug.current,\n      _type == "project" => "/loose-threads/" + slug.current\n    )\n  }.path)\n } },\n  _type == "visit" => { ..., link{ \n  "href": coalesce(url, internal->{\n    "path": select(\n      _type == "home" => "/",\n      _type == "behindTheSeams" => "/behind-the-seams",\n      _type == "deepScrolling" => "/deep-scrolling",\n      _type == "looseThreads" => "/loose-threads",\n      _type == "post" => "/deep-scrolling/" + slug.current,\n      _type == "project" => "/loose-threads/" + slug.current\n    )\n  }.path)\n } },\n  _type == "parts" => { ..., items[]{ ..., text[]{ ..., markDefs[]{ ..., \n  "href": coalesce(url, internal->{\n    "path": select(\n      _type == "home" => "/",\n      _type == "behindTheSeams" => "/behind-the-seams",\n      _type == "deepScrolling" => "/deep-scrolling",\n      _type == "looseThreads" => "/loose-threads",\n      _type == "post" => "/deep-scrolling/" + slug.current,\n      _type == "project" => "/loose-threads/" + slug.current\n    )\n  }.path)\n } } } }\n}, seo\n}': ProjectQueryResult;
+    '*[_type == "project" && slug.current == $slug][0]{\n  _id, _createdAt, _updatedAt, name, "slug": slug.current, line, picture{ ..., "videoUrl": video.asset->url }, facts[]{ _key, label, text, url }, body[]{\n  ...,\n  _type == "block" => { ..., markDefs[]{ ..., \n  "href": coalesce(url, internal->{\n    "path": select(\n      _type == "home" => "/",\n      _type == "behindTheSeams" => "/behind-the-seams",\n      _type == "deepScrolling" => "/deep-scrolling",\n      _type == "looseThreads" => "/loose-threads",\n      _type == "post" => "/deep-scrolling/" + slug.current,\n      _type == "project" => "/loose-threads/" + slug.current\n    )\n  }.path)\n } },\n  _type == "pictures" => { ..., items[]{ ..., "videoUrl": video.asset->url } },\n  _type == "visit" => { ..., link{ \n  "href": coalesce(url, internal->{\n    "path": select(\n      _type == "home" => "/",\n      _type == "behindTheSeams" => "/behind-the-seams",\n      _type == "deepScrolling" => "/deep-scrolling",\n      _type == "looseThreads" => "/loose-threads",\n      _type == "post" => "/deep-scrolling/" + slug.current,\n      _type == "project" => "/loose-threads/" + slug.current\n    )\n  }.path)\n } },\n  _type == "parts" => { ..., items[]{ ..., text[]{ ..., markDefs[]{ ..., \n  "href": coalesce(url, internal->{\n    "path": select(\n      _type == "home" => "/",\n      _type == "behindTheSeams" => "/behind-the-seams",\n      _type == "deepScrolling" => "/deep-scrolling",\n      _type == "looseThreads" => "/loose-threads",\n      _type == "post" => "/deep-scrolling/" + slug.current,\n      _type == "project" => "/loose-threads/" + slug.current\n    )\n  }.path)\n } } } }\n}, seo\n}': ProjectQueryResult;
     '*[_type == "redirect" && source in [$path, $path + "/"]][0]{ destination, isPermanent }': RedirectQueryResult;
   }
 }

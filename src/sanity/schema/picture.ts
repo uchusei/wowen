@@ -9,6 +9,8 @@ export const picture = defineType({
   type: "image",
   icon: ImageIcon,
   options: { hotspot: true },
+  validation: (rule) => rule.custom((value: { asset?: unknown; video?: { asset?: unknown } } | undefined) => !value?.video?.asset || Boolean(value.asset)
+    || "Lägg till en bild också. Den visas medan videon laddar"),
   fields: [
     defineField({
       name: "alt",
@@ -18,19 +20,26 @@ export const picture = defineType({
       validation: (rule) => rule.custom((alt, { parent }) => !(parent as { asset?: unknown } | undefined)?.asset || Boolean(alt?.trim())
         || "Skriv några ord om vad man ser på bilden"),
     }),
+    defineField({
+      name: "video",
+      title: "Video",
+      description: "Fyll bara i om bilden ska röra sig. Ladda upp en MP4 (H.264) i samma format som bilden, helst under 5 MB. Den spelas utan ljud och börjar om när den är slut. Bilden ovanför visas tills videon har laddat, i listor och när sidan delas, så använd gärna första bildrutan. Använd inte gif: stora gif-filer står still på sajten.",
+      type: "file",
+      options: { accept: "video/mp4" },
+    }),
   ],
 });
 
 export const pictures = defineType({
   name: "pictures",
-  title: "Bilder",
+  title: "Bilder och video",
   type: "object",
   icon: ImagesIcon,
   fields: [
     defineField({
       name: "items",
       title: "Bilder",
-      description: "Lägg till en, två eller tre. En bild fyller hela bredden och beskärs inte. Två bilder hamnar bredvid varandra som kvadrater. Tre bilder hamnar bredvid varandra i stående format.",
+      description: "Lägg till en, två eller tre. En bild fyller hela bredden och beskärs inte. Två bilder hamnar bredvid varandra som kvadrater. Tre bilder hamnar bredvid varandra i stående format. Ska någon av dem röra sig lägger du till en video på den bilden.",
       type: "array",
       of: [defineArrayMember({ type: "picture" })],
       options: { layout: "grid" },

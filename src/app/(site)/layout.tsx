@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { perspectiveChangeAction, variantChangeAction } from "next-sanity/visual-editing/server-actions";
 import { draftMode } from "next/headers";
@@ -37,13 +38,15 @@ export default async function SiteLayout({ children }: LayoutProps<"/">) {
           {children}
           <Content>{(version) => <Footer version={version} />}</Content>
         </div>
-        {isPreview && (
+        {isPreview ? (
           <>
             {/* Changes show while you write, and what you click on opens in the Studio. */}
             <SanityLive includeDrafts />
             <VisualEditing onPerspectiveChange={perspectiveChangeAction} onVariantChange={variantChangeAction} />
             <LeavePreview />
           </>
+        ) : (
+          <Analytics />
         )}
       </body>
     </html>

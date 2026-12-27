@@ -701,9 +701,6 @@ footer {
 .body > blockquote + * {
   margin-top: 0;
 }
-.body > blockquote em {
-  font-style: normal;
-}
 .word {
   color: color-mix(in srgb, var(--wowen-text-primary) var(--lit, 100%), var(--wowen-neutral-600));
 }

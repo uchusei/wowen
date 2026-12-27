@@ -22,7 +22,7 @@
     "@sanity/image-url": "2.2.0",
     "@sanity/locale-sv-se": "1.2.41",
     "@sanity/orderable-document-list": "3.0.4",
-    "@wowen/design-system": "https://brand.wowen.se/downloads/wowen-design-system-0.1.0.tgz",
+    "@wowen/design-system": "https://brand.wowen.se/downloads/wowen-design-system-0.1.1.tgz",
     "next": "16.5.3",
     "next-sanity": "13.6.1",
     "react": "19.3.1",

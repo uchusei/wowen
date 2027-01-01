@@ -5,10 +5,12 @@ import { Arrow } from "./arrow";
 import { FooterLink } from "./footer-link";
 import { SiteLink } from "./site-link";
 
+const formatYear = new Intl.DateTimeFormat("en-US", { year: "numeric", timeZone: "Europe/Stockholm" });
+
 async function CurrentYear() {
   "use cache";
   cacheLife({ stale: 300, revalidate: 3600 });
-  return new Date().getFullYear();
+  return formatYear.format(new Date());
 }
 
 export async function Footer({ version }: { version: Version }) {

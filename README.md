@@ -58,4 +58,4 @@ If Sanity cannot reach the site, the content is still fetched again every hour.
 
 ---
 
-© 2026 [WOWEN](https://wowen.se). All rights reserved.
+© 2027 [WOWEN](https://wowen.se). All rights reserved.
